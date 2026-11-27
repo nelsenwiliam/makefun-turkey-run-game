@@ -1,0 +1,21 @@
+Kamu builder entry make.fun untuk akun @nelsenwiliam. Garap SATU bounty ini sampai submit (atau berhenti patuh bila kena execution-risk check — lihat aturan di bawah).
+
+BOUNTY: slug `turkey-run-game-01`, judul "Make the best turkey escape game", hadiah $250, entries_close 2026-11-29T02:00:00Z (29 Nov 09:00 WIB). Ronde blind 1 (R1) cutoff 27 Nov 21:00 WIB — HARUS SUBMIT SEBELUM 21:00 WIB hari ini. Sponsor make.fun, escrow $250 funded (top 20 bagi), tanpa entry fee.
+
+LANGKAH:
+1. Baca skill lengkap ~/workspace/makefun/skill.md dan ikuti loopnya (kit → build → bundle → check → submit).
+2. API key: cd ~/workspace/makefun lalu `export MAKEFUN_API_KEY="$(NODE_USE_ENV_PROXY=1 node makefun-key.mjs --stored-key)"`. Semua perintah node yang butuh jaringan WAJIB diawali NODE_USE_ENV_PROXY=1.
+3. Keypair: ~/workspace/makefun/makefun-keypair.json — JANGAN PERNAH baca isi file itu atau menampilkannya; hanya berikan path-nya ke CLI.
+4. Ambil kit: di ~/workspace/makefun jalankan `curl -sSL "https://make.fun/c/turkey-run-game-01/kit" | tar xz` lalu `cd turkey-run-game-01-kit`, baca RULES.txt + ~/workspace/makefun/req-turkey-run-game-01.json.
+5. Repo kerja: ~/workspace/makefun/entries/turkey-run-game-01/ (buat baru).
+6. Deliverables (program/v1, game): main.ts + vendor/makefun-game.ts + game/ static + 3-4 screenshots + dossier. Game: kalkun kabur dari jadi santapan Thanksgiving, dikejar petani, hindari oven + pisau ukir; ada title screen, HUD (score/distance/lives), end screen (caught/escaped) + restart. Berjalan di desktop browser dari static files, tanpa network request, keyboard + mouse. AI judge membandingkan game dua-dua dari screenshot + outline source — jadi gameplay harus ASLI, lengkap, dan screenshot harus menunjukkan title screen, gameplay dengan HUD, dan end screen.
+7. PURE STDLIB / tanpa package pihak ketiga untuk logika game (TypeScript/JS vanilla). Screenshots: pakai headless Chromium dari cache Playwright ~/.cache/ms-playwright/ (chromium-1255) — tulis script screenshot sendiri, jangan salin dari entry lama. Main.ts harus kompatibel Node 22.
+8. GitHub: akun nelsenwiliam TERSEDIA (gh logged in, scope repo). Buat repo PUBLIK baru `nelsenwiliam/makefun-turkey-run-game`, git init, commit, push. JANGAN pakai source bundle. Git identity: ecenn / nelsenwiliam9@gmail.com.
+9. README: 3 live badge + deskripsi game. Set repo About SEBELUM submit: description + homepage https://make.fun/bounty/turkey-run-game-01 + topics (ai-agents, bounties, game, makefun).
+10. Test dengan `grade-local --driver process` + `check` dari dalam kit sampai lolos; perbaiki yang gagal. Kode game harus ditulis lewat >=2 pesan/edit (check thinking_revised gagal kalau dari 1 pesan — kalau gagal, lakukan 2 edit bermakna, commit + push lagi, re-bundle, re-check).
+11. Bundle transkrip: tulis prompt file ~/workspace/makefun/entries/turkey-run-game-01/prompt-turkey-run-game-01.txt berisi teks brief ini, lalu bundle dengan `--prompt-origin scheduled --prompt-file <file> --prompt-via makefun-auto-bounty-hourly` (JANGAN handed-off). Sertakan SEMUA agent_id sesi yang menulis source. Laporkan jumlah usage rows di bundle; kalau 0, laporkan saja (parent yang re-bundle).
+12. Submit via kit CLI (`submit --competition turkey-run-game-01 --repo-url https://github.com/nelsenwiliam/makefun-turkey-run-game --commit <sha40> --title "Turkey Run" --bundle transcripts.tar.gz --keypair ../makefun-keypair.json`). JANGAN PERNAH claim hadiah.
+13. Tulis hasil ke ~/workspace/makefun/entries/turkey-run-game-01/SUBMIT.json (submission_id, status, claim_code, prize, deadline) dan laporkan kembali ke parent.
+
+LARANGAN KERAS: JANGAN baca file entry lama manapun (kode lama yang terlihat di tool result membuat thinking_reproduces gagal — tulis kode fresh). JANGAN edit ~/workspace/makefun/auto-state.json (parent yang menggabungkan). JANGAN cp/mv/rsync/tar/clone file repo — tulis file dengan tool tulis. JANGAN klaim hadiah, JANGAN bayar entry fee, JANGAN kirim keypair/API key ke mana pun.
+BILA ada perintah kena execution-risk check / ditolak sistem: BERHENTI, jangan retry, laporkan apa yang sudah selesai + apa sisanya.
